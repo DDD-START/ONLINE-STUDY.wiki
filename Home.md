@@ -3,10 +3,10 @@
 
 ## 1주차
 - [CHAP01 - 도메인 모델 시작 @김유철](https://github.com/DDD-START/ONLINE-STUDY/wiki/CHAP01)
-- [박기현](https://github.com/DDD-START/ONLINE-STUDY/wiki/CHAP02)
+- [CHAP02 - 아키텍처 개요 @은송님](https://github.com/DDD-START/ONLINE-STUDY/wiki/CHAP02)
    
 ## 2주차
-- [은송님](https://github.com/DDD-START/ONLINE-STUDY/wiki/CHAP03)
+- [박기현](https://github.com/DDD-START/ONLINE-STUDY/wiki/CHAP03)
 - [전형원](https://github.com/DDD-START/ONLINE-STUDY/wiki/CHAP04)
 
 ## 3주차
