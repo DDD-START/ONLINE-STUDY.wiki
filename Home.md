@@ -2,7 +2,7 @@
 - [스터디 진행 방식](https://github.com/DDD-START/ONLINE-STUDY/wiki/소개)
 
 ## 1주차
-- [김유철](https://github.com/DDD-START/ONLINE-STUDY/wiki/CHAP01)
+- [CHAP01 - 도메인 모델 시작 @김유철](https://github.com/DDD-START/ONLINE-STUDY/wiki/CHAP01)
 - [박기현](https://github.com/DDD-START/ONLINE-STUDY/wiki/CHAP02)
    
 ## 2주차
