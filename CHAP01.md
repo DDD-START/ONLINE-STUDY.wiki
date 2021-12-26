@@ -1,24 +1,3 @@
-
-
-이책은..
-
-- DDD 입문자를 위한 책. 고수 X.
-- 추천 대상 독자 
-  - 3~4년 개발 경험 
-  - JAVA 사용
-  - 스프링MVC, JPA
-- 1~2장: 도메인 모델이 무엇인지
-- 2장: 상위 수준에서 아키텍처의 4 영역과 DIP 패턴 
-- 3~5장: Aggregate와 Repository
-- 4장: Repository 구현 방법
-- 5장: Repository 조회 기능 - 정렬, 페이징 등
-- 6장: 응용서비스와 표현 영역
-- 7장: 도메인 서비스가 필요한 이유와 구현
-- 8장: Aggregate와 Transaction 범위, 애그리거트의 트랜잭션처리를 위해 
-- 9장: Bounded Context
-- 10장: 이벤트
-- 11장: CQRS
-
 # CH01 도메인 모델의 시작 
 
 ## 도메인
@@ -42,7 +21,7 @@
   - 사례: 주문 도메인
     - 주문수량 설정 -> 배송지 입력 -> 결제수단 선택 후 계산 -> 주문 완료 -> 출발안했음, 배송지 변경 가능
 
-  ![image-20211223110703141](D:\0 Google Drive\03 스터디 모임\DDD\1주차 발표.assets\image-20211223110703141.png)
+![image](https://user-images.githubusercontent.com/49010295/147406896-6bead959-d689-4416-b5ef-b452c8082acb.png)
 
 - ★★ 위 객체 다 설명 ★ ★ 
 
@@ -54,7 +33,7 @@
 
 - 객체로 모델링 뿐만 아니라 상태 다이어그램 이용 가능
 
-![image-20211223111133178](D:\0 Google Drive\03 스터디 모임\DDD\1주차 발표.assets\image-20211223111133178.png)
+![image](https://user-images.githubusercontent.com/49010295/147406904-714e2624-d329-4b16-b5d1-10450a69e88e.png)
 
 
 
@@ -310,7 +289,7 @@ public class Order {
 - 도메인 구현을 위해, 둘의 차이를 명확하게 이해해야 한다.
 - 여기선 Value를 '값'으로 사용하지 않을것.
 
-![image-20211223180521665](D:\0 Google Drive\03 스터디 모임\DDD\1주차 발표.assets\image-20211223180521665.png)
+![image](https://user-images.githubusercontent.com/49010295/147406914-8e8ddffd-7147-4f50-adf2-7dccdc35b10e.png)
 
 ### 엔티티
 
@@ -506,12 +485,15 @@ public class Money {
 요약, 밸류 타입 = 코드의 의미 명확화
 특징 - 기존 데이터를 변경하긴 보단, 새로운 객체 생성 선호하는 편임 
 불변 = 안전한 코드 작성 가능  
-
-![image-20211223185556800](D:\0 Google Drive\03 스터디 모임\DDD\1주차 발표.assets\image-20211223185556800.png)
+```java
+Money price = ...;
+OrderLine line  new OrderLine(product, price, quantity);
+// 만약 price.setValue(0)로 값을 변경할 수 있다면?
+```
 
 line과 price의 값이 다르다. 
 
-![image-20211223185550393](D:\0 Google Drive\03 스터디 모임\DDD\1주차 발표.assets\image-20211223185550393.png)
+![image](https://user-images.githubusercontent.com/49010295/147406950-d1fbe149-bed1-4f9f-8469-4a7a883058c6.png)
 
 발생 방지를 위한 추가 조치로
 
