@@ -1,8 +1,10 @@
+- 1~2장: 도메인 모델이 무엇인지
+
 # CH01 도메인 모델의 시작 
 
 ## 도메인
 
-- 책구매 
+- 책 구매
   - 목차와 평가 보기, 장바구니담기, 쿠폰찾기, 카드결제/가상계좌입금, 배송추적
 - 이러한 기능을 가진 **온라인서점**은 소프트웨어로 해결하고자 하는 도메인 영역이 된다. 
 - 도메인은 다시 하위도메인으로
@@ -15,74 +17,66 @@
 
 ## 도메인 모델
 
-- 특정 도메인을 개념적으로 표현한 것.
+- 특정 도메인을 **개념적**으로 표현한 것.
 
-  - UML이든 객체 관계도로 표현하든 개념적으로만 표현하면 된다. 
-  - 사례: 주문 도메인
+  - UML이든 객체 관계도로 표현하든 개념적으로만 표현하면 된다. (아래 그림)
+  - 사례: 주문 과정
     - 주문수량 설정 -> 배송지 입력 -> 결제수단 선택 후 계산 -> 주문 완료 -> 출발안했음, 배송지 변경 가능
 
-![image](https://user-images.githubusercontent.com/49010295/147406896-6bead959-d689-4416-b5ef-b452c8082acb.png)
+  ![image-20211223110703141](https://user-images.githubusercontent.com/49010295/147406896-6bead959-d689-4416-b5ef-b452c8082acb.png)
 
-- ★★ 위 객체 다 설명 ★ ★ 
+- 객체 뿐만 아니라 도메인을 나타낼 수 있다면, 이해와 지식 공유 도움되면 **다른 대체제**도 모두 가능하다. 
 
-- 객체 뿐만 아니라 도메인을 나타낼 수 있다면, 다른 대체제도 모두 가능하다. 
+  - e.g. 상태 다이어그램 (아래 확인)
+    - 결제 여부에 따라 상품 준비
+    - 출고가 완료되면 취소 불가
 
-  - e.g. 아래 상태 다이어그램 
-
-- 즉, 객체를 이용한 도메인 모델 = 이해와 지식 공유 도움
-
-- 객체로 모델링 뿐만 아니라 상태 다이어그램 이용 가능
-
-![image](https://user-images.githubusercontent.com/49010295/147406904-714e2624-d329-4b16-b5d1-10450a69e88e.png)
-
-
+![image-20211223111133178](https://user-images.githubusercontent.com/49010295/147406904-714e2624-d329-4b16-b5d1-10450a69e88e.png)
 
 ## 도메인 모델 패턴
 
-- 가장 흔한 Application 아키텍처
-  - 4 계층: 표현 - 응용 - 도메인 - 인프라스트럭처(DB)
-- 계층별 역할
-  - 표현 - UI. 사용자/외부시스템 요청 처리하고 보여준다. 
-  - 용 - 사용자 요청 기능 실행. 업무 로직 X. 도메인 계층 조합해서 기능 실행.
-  - 도메인 - 도메인 규칙 구현.
-  - 인프라 - DB나 메시징 외부 시스템 연동하여 처리
+- 가장 흔한 Application 아키텍처 
+  - 4 계층: 표현 - 응용 - 도메인 - 인프라(DB) ([Layer Architecture 링크](https://velog.io/@hojin11choi/TIL-%EA%B3%84%EC%B8%B5%ED%98%95-%EC%95%84%ED%82%A4%ED%85%8D%EC%B3%90-Layered-Architecture))
+    - 표현 - UI. 사용자/외부시스템 요청 처리하고 보여준다. 
+    - 응용 - 사용자 요청 기능 실행. 업무 로직 X. 도메인 계층 조합해서 기능 실행.
+    - 도메인 - 도메인 규칙 구현.
+    - 인프라 - DB나 메시징 외부 시스템 연동하여 처리
+  - 예측: 주문- 주문, 계산, 배송
 - 어떤 코드가 도메인 계층에?
   - 사례: 주문 도메인 규칙 
-    - 규칙1: 출고 전에 배송지 변경 가능
+    - 규칙1: 출고 전에 **배송지 변경 가능**
     - 규칙2: 주문 취소는 배송전에만 가능
     - 아래는 반영 코드
-      - 주문 상태 5가지 - 결제대기, 상품준비중, 선적중, 배송중, 배송완료
-      - 즉, 주문 도메인 일부를 도메인 모델 패턴으로 구현
+- 포인트: 주문과 관련된 중요한 업무 규칙을 주문 도메인 모델인 아래 2개의 객체에서 하고 있다는것.
 
 ```java
 public class Order {
     private OrderState state;
     private ShippingInfo shippingInfo;
-    public void changeShippingInfo(ShippingInfo newShippingInfo) {
+    public void changeShippingInfo(ShippingInfo newShippingInfo) { // 규칙1: 배송지 변경
         if (!state.isShippingChangeable()) {
             throw new IllegalStateException("can’t change shipping in" + state);
-            this. shippingInfo = newShippingInfo;
         }
-        public void changeShipped() {
-            // 로직 검사 
-            this.state = OrderState.SHIPPED;
-
-        }
+        this.shippingInfo = newShippingInfo;
+    }
+    public void changeShipped() {
+        // 로직 검사 
+        this.state = OrderState.SHIPPED;
     }
 }
 
 public enum OrderState {
-    PAYMENT_WAITING {
+    PAYMENT_WAITING { // 결제대기 
         public boolean isShippingChangeable() {
             return true;
         }
     }
-    PREPARING {
+    PREPARING { // 상품준비중
         public boolean isShippingChangeable() {
             return true;
         }
     },
-    SHIPPED, DELIVERING, DELIVERY_COMPLETED;
+    SHIPPED, DELIVERING, DELIVERY_COMPLETED; // 선적중, 배송중, 배송완료
     public boolean isShippingChangeable() {
         return false;
     }
@@ -101,6 +95,7 @@ public class Order {
         }
         this.shippingInfo = newShippingInfo;
     }
+    
     private boolean isShippingChangeable() {
         return state == OrderState.PAYMENT WAITING ||
             state == OrderState.PREPARING;
@@ -112,19 +107,13 @@ public enum OrderState {
 
 ```
 
-- 요약
-  - 포인트: 주문과 관련된 중요한 업무 규칙을 주문 도메인 모델인 2개의 객체에서 하고 있다는것.
-- 부록
-  - 노트 -> 잘 이해 안감 ★
-    - 도메인 모델 혼용 사용
-      - 도메인 자체 표현하는 개념적인 모델 뿐만 아니라,
-      - 계층을 구현할때 사용하는 객체 모델도 도메인 모델로 사용
-  - 개념모델 vs 구현모델
-    - 문제를 분석하고 개념 모델로 결과물을 뽑아낸 뒤, 구현 모델로 전환한다.
+> 개념모델 vs 구현모델
+>
+> - 문제를 분석하고 개념 모델로 결과물을 뽑아낸 뒤, 구현 모델로 전환한다.
 
 ## 도메인 모델 도출
 
-- 모델 도출하기 위해선, 기획서, USE CASE, 사용자 스토리로 초안 만들기.
+- 모델 도출하기 위해선, 기획서, [USE CASE](https://en.wikipedia.org/wiki/Use_case_diagram), 사용자 스토리로 초안 만들기.
 
 - 모델링 기본 작업들
 
@@ -134,15 +123,15 @@ public enum OrderState {
 
 - 주문 관련 요구사항
 
-  1. 최 소 한 종 류 이 상 의 상 품 을 주 문 해 야 한 다 .
-  2. 한 상 품 을 한 개 이상 주 문 할 수 있 다 .
-  3. 총 주 문 금 액 은 각 상 품 의 구 매 가 격 합 을 모 두 더 한 금 액 이 다 .
-  4. 각 상 품 의 구 매 가 격 합 은 상 품 가 격 에 구 매 개 수 를 곱 한 값 이 다 .
-  5. 주 문 할 때 배 송 지 정 보 를 반 드 시 지 정 해 야 한 다 .
-  6. 배 송 지 정 보 는 받 는 사 람 이 름 , 전 화 번 호 , 주 소 로 구 성 된 다 .
-  7. 출 고 를 하 면 배 송 지 정 보 를 변 경 할 수 없 다 .
-  8. 출 고 전 에 주 문 을 취 소 할 수 있 다 .
-  9. 고 객 이 결 제 를 완 료 하 기 전 에 는 상 품 을 준 비 하 지 않 는 다 .
+  1. 최소 한 종류 이상의 상품을 주문해야 한다 .
+  2. 한 상품을 한개 이상 주문할 수 있다.
+  3. 총 주문 금액은 각 상품의 구매 가격합을 모두 더한 금액 이다 .
+  4. 각 상품의 구매 가격 합은 상품 가격에 구매 개수를 곱한 값 이다 .
+  5. 주문할 때 배송지 정보를 반드시 지정해야 한 다 .
+  6. 배송지 정보는 받는 사람 이름, 전화번호, 주소로 구성 된다 .
+  7. 출고를 하면 배송지 정보를 변경 할 수 없다 .
+  8. 출고 전에 주문을 취소할 수 있다 .
+  9. 고객이 결제를 완료 하기 전에는 상품을 준비 하지 않는다 .
 
 - 이로 알 수 있는 4가지 기능
 
@@ -219,7 +208,7 @@ public class Order {
 public class ShippingInfo {
     private String receiverName;
     private String receiverPhoneNumber;
-    private String shippingAddressi;
+    private String shippingAddress1;
     private String shippingAddress2;
     private String shippingZipcode;
     //... 다른 메서드
@@ -289,7 +278,7 @@ public class Order {
 - 도메인 구현을 위해, 둘의 차이를 명확하게 이해해야 한다.
 - 여기선 Value를 '값'으로 사용하지 않을것.
 
-![image](https://user-images.githubusercontent.com/49010295/147406914-8e8ddffd-7147-4f50-adf2-7dccdc35b10e.png)
+![image-20211223180521665](https://user-images.githubusercontent.com/49010295/147406914-8e8ddffd-7147-4f50-adf2-7dccdc35b10e.png)
 
 ### 엔티티
 
@@ -485,7 +474,8 @@ public class Money {
 요약, 밸류 타입 = 코드의 의미 명확화
 특징 - 기존 데이터를 변경하긴 보단, 새로운 객체 생성 선호하는 편임 
 불변 = 안전한 코드 작성 가능  
-```java
+
+```
 Money price = ...;
 OrderLine line  new OrderLine(product, price, quantity);
 // 만약 price.setValue(0)로 값을 변경할 수 있다면?
@@ -493,7 +483,7 @@ OrderLine line  new OrderLine(product, price, quantity);
 
 line과 price의 값이 다르다. 
 
-![image](https://user-images.githubusercontent.com/49010295/147406950-d1fbe149-bed1-4f9f-8469-4a7a883058c6.png)
+![image-20211223185550393](https://user-images.githubusercontent.com/49010295/147406950-d1fbe149-bed1-4f9f-8469-4a7a883058c6.png)
 
 발생 방지를 위한 추가 조치로
 
@@ -531,8 +521,6 @@ public class Receiver {
 
 
 
-
-
 ### 엔티티 식별자와 밸류 타입
 
 - 식별자는 단순한 문자열이 아니라 도메인에서 특별한 의미를 가지는 경우가 많다. 
@@ -545,17 +533,15 @@ private int orderNo;
 private OrderNo id; // -> 의미적으로 더 잘표현된다.
 ```
 
-
-
 ### 도메인 모델에 set 메서드 넣지 않기
 
 - 고쳐야할것: 습관적 추가 = set 메서드 
 - 의미적 차이
-  - changeShippingInfo(ShippingInfo shippingInfo): 배송지 정보 새로 변경
+  - changeShippingInfo(ShippingInfo newShippingInfo): 배송지 정보 새로 변경
   - setShippingInfo(ShippingInfo shippingInfo): 배송지 값을 설정 
 - 의미적으로 올바른 메서드명으로 써야한다. 
 
-문제코드
+set 사용시 문제코드
 
 ```java
 // 생성시점에 필요한 것을 전달해주지 않고, set을 이용하여 처리하려다. orderer를 놓쳤다.
@@ -569,11 +555,10 @@ order.setState(OrderState.PREPARING) ;
 
 더 나은 코드
 
-- 생성 시점 전달
 - 생성자 호출 시점 데이터 유효 검사 가능
 
 ```
-Order order = new Order(orderer, lines, shippingInfo,OrderState.PREPARING);
+Order order = new Order(orderer, lines, shippingInfo, OrderState.PREPARING);
 ```
 
 완성 코드
@@ -608,10 +593,6 @@ public class Order {
     }
 }
 ```
-
-
-
-
 
 
 
