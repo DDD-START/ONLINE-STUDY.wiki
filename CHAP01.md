@@ -139,7 +139,7 @@ public enum OrderState {
 
   - ```java
     public class Order {
-        // 1 출고 상태로 변경하기
+        // 1 출고 상태로 변경하기 -> 8 
         public void changeShipped() { .. } 
         // 2 배송지 정보 변경하기
         public void changeShippingInfo(ShippingInfo newShipping) { .. }
@@ -278,15 +278,14 @@ public class Order {
 - 도메인 구현을 위해, 둘의 차이를 명확하게 이해해야 한다.
 - 여기선 Value를 '값'으로 사용하지 않을것.
 
-![image-20211223180521665](https://user-images.githubusercontent.com/49010295/147406914-8e8ddffd-7147-4f50-adf2-7dccdc35b10e.png)
+![image-20211223180521665](D:\0 Google Drive\03 스터디 모임\DDD\1주차 발표.assets\image-20211223180521665.png)
 
 ### 엔티티
 
 - 식별자를 갖는다.
 
   - e.g. 주문번호 (orderNumber)
-  - 배송지가 바껴도 주문번호가 바뀌지 않으므로, 식별자는 변경 x.
-  - 삭제될때 까지 유지
+  - 배송지가 바껴도 주문번호가 바뀌지 않으므로, 식별자는 변경 x. 즉, 삭제될때 까지 유지.
 
 - equals와 hashCode를 구현하면 다음과 같다
 
@@ -325,7 +324,7 @@ public class Order {
     - 주문번호, 운송장번호, 카드번호는 특정 규칙에 따라 생성
   - 흔히 사용 방법
     - 시간과 다른 값을 함께 조합
-    - 2015년 05월 29일 09시 46분 44초
+    - 2015년 05월 29일 09시 46분 44초 
       - 20150529094644
     - 같은 시간에 생성시, 같은 식별자 만들어질 수 있으므로, 주의해야 한다.
 
@@ -355,7 +354,7 @@ public class Order {
   - 자동 증가 컬럼의 경우, 데이터를 삽입해야 값을 알수 있기에, 객체 생성시 식별자를 전달할 수 없다. 
 
     - ```java
-      Article Article = new Article(author, title, ...);
+      Article article = new Article(author, title, ...);
       articleRepository.save(article);
       Lond savedArticleId = article.getId(); // 저장 후 식별자 참조 가능
       ```
@@ -370,6 +369,7 @@ public class Order {
 - 사람과 주소에 대한 데이터
 
 ```java
+// 배송지 
 public class ShippingInfo {
     // 아래 2개 - 받는 사람이라는 하나의 개념
     private String receiverName;
@@ -442,7 +442,7 @@ public class OrderLine {
     //..
 }
 
-public class Money {
+public class 1 {
     private int value;
     public Money(int value) {
         this.value = value;
@@ -483,7 +483,7 @@ OrderLine line  new OrderLine(product, price, quantity);
 
 line과 price의 값이 다르다. 
 
-![image-20211223185550393](https://user-images.githubusercontent.com/49010295/147406950-d1fbe149-bed1-4f9f-8469-4a7a883058c6.png)
+![image-20211223185550393](D:\0 Google Drive\03 스터디 모임\DDD\1주차 발표.assets\image-20211223185550393.png)
 
 발생 방지를 위한 추가 조치로
 
@@ -533,7 +533,7 @@ private int orderNo;
 private OrderNo id; // -> 의미적으로 더 잘표현된다.
 ```
 
-### 도메인 모델에 set 메서드 넣지 않기
+### 도메인 모델에 setter 메서드 넣지 않기
 
 - 고쳐야할것: 습관적 추가 = set 메서드 
 - 의미적 차이
@@ -548,9 +548,7 @@ set 사용시 문제코드
 Order order = new Order();
 order.setOrderLine(lines);
 order.setShippingInfo(shippingInfo);
-
-//orderer를 설정하지 않은 주문 완료 처리
-order.setState(OrderState.PREPARING) ;
+order.setState(OrderState.PREPARING); //orderer를 설정하지 않은 주문 완료 처리
 ```
 
 더 나은 코드
@@ -594,8 +592,6 @@ public class Order {
 }
 ```
 
-
-
 ## 도메인 용어
 
 - 도메인 용어는 중요하기에 코드를 작성하는데 이를 이용해야 한다.
@@ -615,7 +611,7 @@ public enum OrderState {
 // 규칙이 들어나지 X
 public class Order {
     public void changeShippingInfo(ShippingInfo newShippingInfo) {
-        verifyStep1OrStep2(); 
+        verifyStep1OrStep2(); // verifyNotYetShipped
         setShippingInfo(newShippingInfo);
     }
     private void verifyStep1OrStep2() {
