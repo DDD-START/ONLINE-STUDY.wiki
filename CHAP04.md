@@ -1,4 +1,12 @@
-1. Article
+# 1. 환경 구성
+## > 1. git: https://github.com/madvirus/ddd-start
+## > 2. 프로세스
+### > > 1. 테스트
+
+***
+
+# 2. 데모
+## 1. Article
 - test: JpaArticleRepositoryIntTest
 - entity: 
 	- Article
