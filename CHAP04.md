@@ -29,7 +29,7 @@
 	SELECT * FROM shop.article;
 	SELECT * FROM shop.article_content;
 
-=========================================
+***
 
 > ## Product
 > > ### test: JpaProductRepositoryIntTest
@@ -59,7 +59,7 @@
 	SELECT * FROM shop.category;
 	SELECT * FROM shop.image;
 
-=========================================
+***
 
 > ## 3. Order
 > > ### test: JpaOrderRepositoryIntTest
