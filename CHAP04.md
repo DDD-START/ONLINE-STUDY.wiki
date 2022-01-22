@@ -1,14 +1,18 @@
 # 1. 환경 구성
 > ## 1. git: https://github.com/madvirus/ddd-start
-## > 2. 프로세스
-### > > 1. 테스트
+> ## 2. 프로세스
+> > ### 1. git fork
+> > ### 2. docker install
+> > ### 3. move project dir root
+> > ### 4. docker compose execute command
+> > ### 5. init sql execute
 
 ***
 
 # 2. 데모
-## 1. Article
-- test: JpaArticleRepositoryIntTest
-- entity: 
+> ## 1. Article
+> > ### test: JpaArticleRepositoryIntTest
+> > ### entity: 
 	- Article
 		- ArticleContent
 - jpa:
