@@ -1,5 +1,5 @@
 # 1. 환경 구성
-## > 1. git: https://github.com/madvirus/ddd-start
+> ## 1. git: https://github.com/madvirus/ddd-start
 ## > 2. 프로세스
 ### > > 1. 테스트
 
