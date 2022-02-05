@@ -14,7 +14,7 @@
 - [전형원](https://github.com/DDD-START/ONLINE-STUDY/wiki/CHAP04)
 
 ## 5주차
-- [이주은](https://github.com/DDD-START/ONLINE-STUDY/wiki/CHAP05)
+- [CHAP06 - 응용 서비스와 표현 영역 @이주은](https://github.com/DDD-START/ONLINE-STUDY/wiki/CHAP05)
 
 ## 6주차
 - [주미현](https://github.com/DDD-START/ONLINE-STUDY/wiki/CHAP06)
