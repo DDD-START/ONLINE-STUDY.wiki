@@ -14,7 +14,13 @@
 - [전형원](https://github.com/DDD-START/ONLINE-STUDY/wiki/CHAP04)
 
 ## 5주차
-- [CHAP06 - 응용 서비스와 표현 영역 @이주은](https://github.com/DDD-START/ONLINE-STUDY/wiki/CHAP05)
+- [CHAP06 - 응용 서비스와 표현 영역 @이주은](https://github.com/DDD-START/ONLINE-STUDY/wiki/CHAP06)
 
 ## 6주차
-- [주미현](https://github.com/DDD-START/ONLINE-STUDY/wiki/CHAP06)
+- [CHAP07 - 도메인 서비스 @주미현](https://github.com/DDD-START/ONLINE-STUDY/wiki/CHAP07)
+
+## 7주차
+- [CHAP08 - 애그리거트 트랜잭션 관리 @김유철](https://github.com/DDD-START/ONLINE-STUDY/wiki/CHAP08)
+
+## 8주차
+- [CHAP09 - @천은송](https://github.com/DDD-START/ONLINE-STUDY/wiki/CHAP09)
