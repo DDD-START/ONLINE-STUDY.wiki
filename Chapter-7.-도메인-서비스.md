@@ -26,8 +26,8 @@ public class Order {
 		Money totalAmountes = calculateTotalAmountes();
 		// 쿠폰별로 할인 금액을 구한다.
 		Money discount = coupons.stream()
-														.map(coupon -> calculateDiscount(coupon))
-														.reduce(Money(0), (v1, v2) -> v1.add(v2));
+					.map(coupon -> calculateDiscount(coupon))									 
+                                        .reduce(Money(0), (v1, v2) -> v1.add(v2));
 		// 회원에 따른 추가 할인을 구한다.
 		Money membershipDiscount = calculateDiscount(orderer.getMember().getGeade());
 		// 실제 결제 금액 계산
@@ -76,10 +76,9 @@ public class DiscountCalculationService {
 		List<Coupon> usedCoupons,
 		MemberGrade grade
 	) {
-		Money couponDiscount = coupons.stream()
-																	.map(coupon -> calculateDiscount(coupon))
-																	.reduce(Money(0), (v1, v2) -> v1.add(v2));
-
+		Money couponDiscount = coupons.stream()															 
+                                              .map(coupon -> calculateDiscount(coupon))											 
+                                              .reduce(Money(0), (v1, v2) -> v1.add(v2));
 		Money membershipDiscount = calculateDiscount(orderer.getMember().getGeade());
 
 		return couponDiscount.add(membershipDiscount);
@@ -132,11 +131,11 @@ public class OrderService {
 		OrderRequest orderReq
 	) {
 		Member member = findMember(orderReq.getOrderId());
-		Order order = new Order(orderNo,
-														orderReq.getOrderLines(),
-														orderReq.getCoupons(),
-														createOrderer(member),
-														orderReq.getShippingInfo());
+		Order order = new Order(orderNo,													 
+                                        orderReq.getOrderLines(),
+					orderReq.getCoupons(),
+					createOrderer(member),
+					orderReq.getShippingInfo());
 		return order;
 	}
 ...
