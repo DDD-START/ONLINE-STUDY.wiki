@@ -501,9 +501,4 @@ public class SpringLockManager implements LockManager {
 }
 ```
 
-JdbcTemplate을 이용한 SpringLockManager의 나머지 구현 코드
-
-```java
-
-```
 
