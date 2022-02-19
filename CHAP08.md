@@ -72,18 +72,15 @@ Order order = entityManager.find( Order.class, orderNo, LockModeType.PESSIMISTIC
 
 > 주의
 >
-> DBMS에 따라 힌트가 적용되지 않을 수 있다. 벤더에 따라, 대기 시간을 처리하는 방법 확인 후 사용하기.
+> DBMS에 따라 힌트가 적용되지 않을 수 있다. 벤더에 따라, 대기 시간을 처리하는 방법 확인 후 사용하기. 
 
 # 비선점 잠금
 
 - 잠금을 해서 동시에 접근하는 것을 막는 대신 변경한 데이터를 실제 DBMS에 반영하는 시점에 변경 가능 여부를 확인하는 방식이다.
 
-Pessimistic Lock 으로 해결할 수 없는 시나리오
+선점 방식으로 해결할 수 없는 시나리오
 
-1. 운영자는 배송을 위해 주문 정보를 조회한다. 시스템은 정보를 제공한다. 
-2. 고객이 배송지 변경을 위해 변경 폼을 요청한다. 시스템은 변경 폼을 제공한다.  
-3. 고객이 새로운 배송지를 입력하고 픔을 전송해서 배송지를 변경한다.  
-4. 운영자가 1번에서 조회한 주문 정보를 기준으로 배송지를 정하고 배송 상태 변 경을 요청한다.
+![image](https://user-images.githubusercontent.com/49010295/154800025-3f524dda-0e2e-406f-b816-cf205546c902.png)
 
 문제점: 운영자는 다른 배송지로 물건을 발송하게 되고, 배송은 엉뚱한 곳으로~
 
@@ -255,9 +252,9 @@ public class JpaOrderRepository implements OrderRepository {
 
 # 오프라인 선점 잠금
 
-엄격하게 하려면, 누군가 수정 화면을 보고 있을 때 수정 화면 자체를 실행하지 못하도록 해야 한다. 이때 필요한 것이 오프라인 선점 잠금 방식이다. 
+더 엄격하게 데이터 충돌을 막고 싶다면, 누군가 수정 화면을 보고 있을 때 수정 화면 자체를 실행하지 못하도록 해야 한다. **한 트랜잭션 범위에서만 적용되는 선점 잠금 방식이나, 나중에 버전 충돌을 확인하는 비선점 잠금 방식으로는 이를 구현할 수 없다.** 이때 필요한 것이 오프라인 선점 잠금 방식이다. 
 
-:question: 궁금- 비선점하고 비슷한거 아닌가?
+:question: 궁금- 선점하고 비슷한거 아닌가 :question:
 
 단일 트랜잭션에서 동시 변경을 막는 선점 잠금 방식과 달리 오프라인 선점 잠금은 여러 트랜잭션에 걸쳐 동시 변경을 막는다. 
 
@@ -292,15 +289,16 @@ public class LockId {
 }
 ```
 
+지라의 컨퍼런스 사례
+
+- 페이지를 수정하는 동안 다른 사람도 수정이 가능하다. 다만, Merge 과정을 거쳐줘야 한다. 
+
+![image](https://user-images.githubusercontent.com/49010295/154797908-ea1f9868-f5e0-48a1-b27b-a867496f887e.png)
+
 HTML 뷰와 컨트롤러
 
 ```java
-<form action="/some/edit/${data.id}" method="post">
-    ...
-	<input type="hidden" name="lid" value="${lockId.value}">
-    ...
-</form>
-// ----------------------------------
+// 데이터 수정 폼에 동시에 접근하는 것을 제어하는 코드의 예 
 @RequestMapping("/some/edit/{id}")
 public String editForm(@PathVariable("id") Long id, ModelMap model) {
     // 1. 오프라인 선점 잠금 시도
@@ -317,6 +315,12 @@ public String editForm(@PathVariable("id") Long id, ModelMap model) {
 잠금을 해제하는 코드
 
 ```java
+<form action="/some/edit/${data.id}" method="post">
+    ...
+	<input type="hidden" name="lid" value="${lockId.value}">
+    ...
+</form>
+// ------------------------------------------------
 @RequestMapping(value = "/some/edit/{id}", method = RequestMethod.POST)
 public String edit(@PathVariable("id") Long id,
                    @ModelAttribute("editReq") EditRequest editReq,
@@ -335,28 +339,28 @@ public String edit(@PathVariable("id") Long id,
 }
 ```
 
-RULE들 LockId를 갖는 잠금이 유효한지 검사한다. 
+각종 Lock 유효성 검사 RULE들 예시
 
 - 잠금의 유효 시간이 지났으면 이미 다른 사용자가 잠금을 선점한다. 
 - 잠금을 선점하지 않은 사용자가 기능을 실행했다면 기능 실행을 막아야 한다
 
 ## DB를 이용한 LockManager 구현
 
-잠금 정보를 저장할 테이블과 인덱스 생성 
+잠금에 대한 정보를 저장할 테이블과 인덱스 생성 
 
 주요키 목적: 동시에 두사용자가 특정 타입의 데이터에 대한 잠금을 구하는 것을 방지
 
 ```sql
 // MySQL 사용 예시
 create table locks (
-    'type' varchar(255),
+    'type' varchar(255), 
     id varchar(255),
     lockid varchar(255),
     expiration_time datetime, // 잠금의 유효 시간
     primary key ('type', id) 
 ) character set utf8;
 
- create unique index locks_idx ON locks (lockid);
+create unique index locks_idx ON locks (lockid);
 ```
 
 애그리거트에 대한 잠금을 요청시
@@ -373,6 +377,7 @@ public class LockData {
     private String id;
     private String lockid;
     private long expirationTime;
+   
     public LockData(String type, String id, String lockId, long expirationTime) {
         this.type = type;
         this.id = id;
