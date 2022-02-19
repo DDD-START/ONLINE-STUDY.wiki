@@ -25,5 +25,8 @@
 ## 8주차
 - [CHAP09 - @천은송](https://github.com/DDD-START/ONLINE-STUDY/wiki/CHAP09)
 
-## 8주차
-- [CHAP09 - @전형원](https://github.com/DDD-START/ONLINE-STUDY/wiki/CHAP10)
+## 9주차
+- [CHAP10 - @전형원](https://github.com/DDD-START/ONLINE-STUDY/wiki/CHAP10)
+
+## 10주차
+- [CHAP11 - @이주은](https://github.com/DDD-START/ONLINE-STUDY/wiki/CHAP11)
